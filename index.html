@@ -7,6 +7,7 @@
   <meta name="description" content="Plan de viaje familiar a Porto de Galinhas, del 10 al 21 de febrero de 2027.">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#0f5c57">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <style>
     :root {
       --bg: #f4efe6;
@@ -210,6 +211,208 @@
     }
     footer p { margin: 0 0 0.5rem; }
 
+
+    /* Mapa y calendario */
+    #trayecto-mapa {
+      height: 26rem;
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #d7e4df;
+      z-index: 0;
+    }
+    @media (max-width: 520px) {
+      #trayecto-mapa { height: 20.5rem; }
+    }
+    .leaflet-container { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .map-popup h3 {
+      margin: 0 0 0.25rem;
+      font-size: 0.95rem;
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    }
+    .map-popup p { margin: 0; font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
+    .legend, .cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.95rem;
+      margin: 0.75rem 0 1.05rem;
+      padding: 0;
+      list-style: none;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .legend li, .cal-legend li { display: flex; align-items: center; gap: 0.4rem; }
+    .swatch {
+      width: 1.35rem;
+      height: 0;
+      border-top: 3px solid var(--accent);
+      flex: 0 0 auto;
+    }
+    .swatch.dash { border-top-style: dashed; width: 1.5rem; }
+    .swatch.opt { border-top-color: var(--warn); }
+    .dot {
+      width: 0.7rem;
+      height: 0.7rem;
+      border-radius: 50%;
+      flex: 0 0 auto;
+      background: var(--accent);
+    }
+    .dot.travel { background: #0f5c57; }
+    .dot.beach { background: #3d8b7a; }
+    .dot.opt { background: var(--warn); }
+    .dot.buffer { background: #8a6a3b; }
+    .dot.work { background: #6b6b6b; }
+    .dot.carnaval { background: #c47a3a; }
+    .pin-wrap { background: transparent; border: 0; }
+    .pin {
+      width: 18px;
+      height: 18px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      background: var(--accent);
+      border: 2px solid #fff;
+      box-shadow: 0 1px 4px rgba(28, 25, 22, 0.3);
+    }
+    .pin.opt { background: var(--warn); }
+    .cal {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 0.28rem;
+      margin: 0 0 1.25rem;
+    }
+    .cal-dow {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.68rem;
+      font-weight: 650;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+      padding: 0.15rem 0 0.35rem;
+    }
+    .cal-day {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      min-height: 5.4rem;
+      padding: 0.32rem 0.34rem 0.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+    }
+    .cal-day .num {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-weight: 700;
+      font-size: 0.86rem;
+      line-height: 1.2;
+    }
+    .cal-day .tag {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.66rem;
+      line-height: 1.3;
+      color: var(--muted);
+    }
+    .cal-day.mute {
+      background: transparent;
+      border-color: transparent;
+      min-height: 2.1rem;
+      opacity: 0.42;
+    }
+    .cal-day.wknd { background: #f6eee3; }
+    .cal-day.travel { background: var(--accent-soft); border-color: #c5ddd9; }
+    .cal-day.beach { background: #eef6f2; }
+    .cal-day.optional { background: #f8efe4; border-color: #ead9c4; }
+    .cal-day.carnaval { background: #f8efe4; }
+    .cal-day.buffer { background: #f1ebe3; }
+    .cal-day.work { background: #ececec; }
+    .badge-pto {
+      align-self: flex-start;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 999px;
+      padding: 0.08rem 0.32rem;
+      margin-top: 0.05rem;
+    }
+    .agenda {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 0.4rem;
+    }
+    .agenda li {
+      display: grid;
+      grid-template-columns: 4.4rem 1fr;
+      gap: 0.7rem;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.7rem 0.85rem;
+      margin: 0 0 0.45rem;
+    }
+    .agenda li.travel { border-color: #c5ddd9; background: #f5faf9; }
+    .agenda li.optional { border-color: #ead9c4; }
+    .agenda li.buffer { background: #f7f3ec; }
+    .agenda .when {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    .agenda .dow {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 650;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .agenda .dnum {
+      display: block;
+      font-weight: 700;
+      font-size: 1.15rem;
+      line-height: 1.15;
+      margin-top: 0.1rem;
+    }
+    .agenda h3 {
+      margin: 0 0 0.2rem;
+      font-size: 1rem;
+    }
+    .agenda p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .agenda .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      margin-top: 0.4rem;
+    }
+    .chip {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.68rem;
+      font-weight: 650;
+      border-radius: 999px;
+      padding: 0.1rem 0.42rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .chip.wknd { background: #f3ebe0; color: var(--warn); }
+    .chip.opt { background: var(--warn-bg); color: var(--warn); }
+    .chip.mute { background: #ececec; color: #5c564d; }
+    @media (max-width: 520px) {
+      .cal { gap: 0.2rem; }
+      .cal-day {
+        min-height: 3.6rem;
+        padding: 0.22rem 0.18rem 0.28rem;
+        border-radius: 8px;
+      }
+      .cal-day .tag { font-size: 0.58rem; }
+      .cal-day.mute { min-height: 1.55rem; }
+      .badge-pto { font-size: 0.52rem; padding: 0.04rem 0.22rem; }
+    }
     #gate {
       position: fixed;
       inset: 0;
@@ -332,6 +535,284 @@
     </div>
     <p>Llegan a Recife a las 00:20 del jueves 11, así que el check-in del Angatu es después de medianoche. La noche del 10 queda reservada para poder dormir al llegar, aunque la tarde y la noche del miércoles el departamento va a estar vacío. La vuelta sale de Recife a las 04:15, hay que dejar el hotel de madrugada. Con la llegada a Córdoba a las 14:35, y 1 hora y media o 2 de manejo, se puede estar en casa la tarde del domingo 21. El lunes 22 queda como día colchón antes del 23.</p>
     <p><a href="https://www.booking.com/hotel/br/flats-angatu.html?checkin=2027-02-10&amp;checkout=2027-02-21&amp;group_adults=2&amp;group_children=1&amp;age=2&amp;no_rooms=1&amp;lang=es&amp;selected_currency=USD">Ver Flats Angatu en Booking, del 10 al 21 de febrero</a></p>
+
+
+    <h2>El trayecto</h2>
+    <p>El recorrido va de Villa General Belgrano al aeropuerto de Córdoba, en avión hasta Recife con una escala en Galeão (Río), y de ahí en auto hasta Flats Angatu, en Porto de Galinhas. La vuelta es la misma ruta al revés. En el mapa, la línea de puntos es el vuelo y la línea continua es el tramo en auto. También está marcada la excursión opcional de un día a las Galés de Maragogi. Tocá cada punto para ver los horarios.</p>
+    <div id="trayecto-mapa" role="region" aria-label="Mapa del trayecto a Porto de Galinhas"></div>
+    <ul class="legend">
+      <li><span class="swatch dash" aria-hidden="true"></span> Vuelo (línea de puntos)</li>
+      <li><span class="swatch" aria-hidden="true"></span> Tramo en auto</li>
+      <li><span class="swatch opt" aria-hidden="true"></span> Maragogi, opcional</li>
+    </ul>
+    <ul class="links">
+      <li>
+        <a href="https://www.google.com/maps/dir/Villa+General+Belgrano,+C%C3%B3rdoba,+Argentina/Aeropuerto+Internacional+Ingeniero+Ambrosio+Taravella,+C%C3%B3rdoba,+Argentina">
+          Villa General Belgrano — aeropuerto de Córdoba
+          <small>Google Maps · ida, unas 1 h 30 a 2 h</small>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.google.com/maps/dir/Aeropuerto+Internacional+Ingeniero+Ambrosio+Taravella,+C%C3%B3rdoba,+Argentina/Villa+General+Belgrano,+C%C3%B3rdoba,+Argentina">
+          Aeropuerto de Córdoba — Villa General Belgrano
+          <small>Google Maps · vuelta, la tarde del domingo 21</small>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.google.com/maps/dir/Aeroporto+Internacional+do+Recife,+Recife/Flats+Angatu,+Porto+de+Galinhas,+Ipojuca">
+          Recife aeropuerto — Flats Angatu
+          <small>Google Maps · ida, alrededor de 1 h</small>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.google.com/maps/dir/Flats+Angatu,+Porto+de+Galinhas,+Ipojuca/Aeroporto+Internacional+do+Recife,+Recife">
+          Flats Angatu — Recife aeropuerto
+          <small>Google Maps · vuelta, de madrugada el domingo 21</small>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.google.com/maps/dir/Porto+de+Galinhas,+Ipojuca,+PE/Maragogi,+AL">
+          Porto de Galinhas — Maragogi
+          <small>Google Maps · excursión opcional, unas 1 h 30</small>
+        </a>
+      </li>
+    </ul>
+
+    <h2>Calendario</h2>
+    <p>Febrero de 2027. El viaje es del miércoles 10 al domingo 21. Hay 8 días de PTO (el 10, 11, 12, 15, 16, 17, 18 y 19). El Carnaval argentino del 8 y 9 ya va a haber terminado y no consume PTO. El lunes 22 queda como día colchón en casa y el martes 23 se vuelve al trabajo.</p>
+    <ul class="cal-legend">
+      <li><span class="dot travel" aria-hidden="true"></span> Viaje</li>
+      <li><span class="dot beach" aria-hidden="true"></span> Playa</li>
+      <li><span class="dot opt" aria-hidden="true"></span> Opcional</li>
+      <li><span class="dot buffer" aria-hidden="true"></span> Colchón</li>
+      <li><span class="dot work" aria-hidden="true"></span> Trabajo</li>
+      <li><span class="badge-pto" style="margin:0">PTO</span> Día de vacaciones</li>
+    </ul>
+    <div class="cal" role="grid" aria-label="Calendario de febrero de 2027">
+      <div class="cal-dow" role="columnheader">Lun</div>
+      <div class="cal-dow" role="columnheader">Mar</div>
+      <div class="cal-dow" role="columnheader">Mié</div>
+      <div class="cal-dow" role="columnheader">Jue</div>
+      <div class="cal-dow" role="columnheader">Vie</div>
+      <div class="cal-dow" role="columnheader">Sáb</div>
+      <div class="cal-dow" role="columnheader">Dom</div>
+
+      <div class="cal-day mute"><span class="num">1</span></div>
+      <div class="cal-day mute"><span class="num">2</span></div>
+      <div class="cal-day mute"><span class="num">3</span></div>
+      <div class="cal-day mute"><span class="num">4</span></div>
+      <div class="cal-day mute"><span class="num">5</span></div>
+      <div class="cal-day mute"><span class="num">6</span></div>
+      <div class="cal-day mute"><span class="num">7</span></div>
+
+      <div class="cal-day carnaval">
+        <span class="num">8</span>
+        <span class="tag">Carnaval AR, ya termina</span>
+      </div>
+      <div class="cal-day carnaval">
+        <span class="num">9</span>
+        <span class="tag">Carnaval AR, feriado</span>
+      </div>
+      <div class="cal-day travel">
+        <span class="num">10</span>
+        <span class="badge-pto">PTO</span>
+        <span class="tag">Ida · COR 15:25</span>
+      </div>
+      <div class="cal-day travel">
+        <span class="num">11</span>
+        <span class="badge-pto">PTO</span>
+        <span class="tag">Llegan REC 00:20</span>
+      </div>
+      <div class="cal-day beach">
+        <span class="num">12</span>
+        <span class="badge-pto">PTO</span>
+        <span class="tag">Playa en Porto</span>
+      </div>
+      <div class="cal-day beach wknd">
+        <span class="num">13</span>
+        <span class="tag">Piletas, según marea</span>
+      </div>
+      <div class="cal-day beach wknd">
+        <span class="num">14</span>
+        <span class="tag">Playa</span>
+      </div>
+
+      <div class="cal-day beach">
+        <span class="num">15</span>
+        <span class="badge-pto">PTO</span>
+        <span class="tag">Playa</span>
+      </div>
+      <div class="cal-day beach">
+        <span class="num">16</span>
+        <span class="badge-pto">PTO</span>
+        <span class="tag">Muro Alto, sugerido</span>
+      </div>
+      <div class="cal-day beach">
+        <span class="num">17</span>
+        <span class="badge-pto">PTO</span>
+        <span class="tag">Playa</span>
+      </div>
+      <div class="cal-day optional">
+        <span class="num">18</span>
+        <span class="badge-pto">PTO</span>
+        <span class="tag">Maragogi, opcional</span>
+      </div>
+      <div class="cal-day beach">
+        <span class="num">19</span>
+        <span class="badge-pto">PTO</span>
+        <span class="tag">Playa</span>
+      </div>
+      <div class="cal-day beach wknd">
+        <span class="num">20</span>
+        <span class="tag">Último día de playa</span>
+      </div>
+      <div class="cal-day travel wknd">
+        <span class="num">21</span>
+        <span class="tag">Vuelta · REC 04:15</span>
+      </div>
+
+      <div class="cal-day buffer">
+        <span class="num">22</span>
+        <span class="tag">Día colchón en casa</span>
+      </div>
+      <div class="cal-day work">
+        <span class="num">23</span>
+        <span class="tag">Vuelta al trabajo</span>
+      </div>
+      <div class="cal-day mute"><span class="num">24</span></div>
+      <div class="cal-day mute"><span class="num">25</span></div>
+      <div class="cal-day mute"><span class="num">26</span></div>
+      <div class="cal-day mute"><span class="num">27</span></div>
+      <div class="cal-day mute"><span class="num">28</span></div>
+    </div>
+
+    <ol class="agenda">
+      <li>
+        <div class="when"><span class="dow">Lun</span><span class="dnum">8</span></div>
+        <div>
+          <h3>Carnaval argentino</h3>
+          <p>Feriado en Argentina. Para cuando sale el viaje, el lunes 8 y el martes 9 ya van a haber pasado. No consumen PTO.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when"><span class="dow">Mar</span><span class="dnum">9</span></div>
+        <div>
+          <h3>Carnaval argentino</h3>
+          <p>Segundo feriado. El Carnaval de Recife también ya está terminando, y el plan arranca justo después.</p>
+        </div>
+      </li>
+      <li class="travel">
+        <div class="when"><span class="dow">Mié</span><span class="dnum">10</span></div>
+        <div>
+          <h3>Ida, sale Córdoba a las 15:25</h3>
+          <p>Manejo de Villa General Belgrano al aeropuerto (unas 1 h 30 a 2 h). Vuelo de Aerolíneas + GOL, escala en Galeão de 3 h 05. Llegan a Recife después de medianoche. El departamento del Angatu queda reservado esta noche, aunque llegan a la madrugada.</p>
+          <div class="chips"><span class="chip">PTO</span><span class="chip">Viaje</span></div>
+        </div>
+      </li>
+      <li class="travel">
+        <div class="when"><span class="dow">Jue</span><span class="dnum">11</span></div>
+        <div>
+          <h3>Llegan a Recife a las 00:20</h3>
+          <p>Transfer de alrededor de una hora hasta Flats Angatu y check-in de madrugada. Conviene avisar al hotel la hora de llegada. El resto del día, para acomodarse.</p>
+          <div class="chips"><span class="chip">PTO</span><span class="chip">Viaje</span></div>
+        </div>
+      </li>
+      <li>
+        <div class="when"><span class="dow">Vie</span><span class="dnum">12</span></div>
+        <div>
+          <h3>Primer día de playa en Porto</h3>
+          <p>El Angatu queda en el centro, a unos 5 minutos de la playa del pueblo.</p>
+          <div class="chips"><span class="chip">PTO</span></div>
+        </div>
+      </li>
+      <li>
+        <div class="when"><span class="dow">Sáb</span><span class="dnum">13</span></div>
+        <div>
+          <h3>Piletas naturales, según la marea</h3>
+          <p>Día sugerido para las piletas del centro. Solo se puede ir cuando baja la marea, así que si no da, se puede pasar a otro día.</p>
+          <div class="chips"><span class="chip wknd">Fin de semana</span></div>
+        </div>
+      </li>
+      <li>
+        <div class="when"><span class="dow">Dom</span><span class="dnum">14</span></div>
+        <div>
+          <h3>Playa</h3>
+          <p>Día libre en Porto, sin gastar PTO.</p>
+          <div class="chips"><span class="chip wknd">Fin de semana</span></div>
+        </div>
+      </li>
+      <li>
+        <div class="when"><span class="dow">Lun</span><span class="dnum">15</span></div>
+        <div>
+          <h3>Playa</h3>
+          <p>Otro día para estar en el pueblo o acercarse a alguna playa cercana.</p>
+          <div class="chips"><span class="chip">PTO</span></div>
+        </div>
+      </li>
+      <li>
+        <div class="when"><span class="dow">Mar</span><span class="dnum">16</span></div>
+        <div>
+          <h3>Día sugerido en Muro Alto</h3>
+          <p>Es la playa que mejor les queda: agua cálida, clara y tranquila, buena para una nena de 2 años y medio.</p>
+          <div class="chips"><span class="chip">PTO</span></div>
+        </div>
+      </li>
+      <li>
+        <div class="when"><span class="dow">Mié</span><span class="dnum">17</span></div>
+        <div>
+          <h3>Playa</h3>
+          <p>Día suelto en Porto. Si el sábado no hubo piletas naturales por la marea, se pueden intentar este día.</p>
+          <div class="chips"><span class="chip">PTO</span></div>
+        </div>
+      </li>
+      <li class="optional">
+        <div class="when"><span class="dow">Jue</span><span class="dnum">18</span></div>
+        <div>
+          <h3>Maragogi, excursión opcional</h3>
+          <p>Día sugerido para ir y volver a las Galés. Son 8 a 10 horas, sale según la marea y no está sumado al total. Si prefieren no ir, es otro día de playa en Porto.</p>
+          <div class="chips"><span class="chip">PTO</span><span class="chip opt">Opcional</span></div>
+        </div>
+      </li>
+      <li>
+        <div class="when"><span class="dow">Vie</span><span class="dnum">19</span></div>
+        <div>
+          <h3>Playa</h3>
+          <p>Último día hábil de vacaciones, todavía en Porto.</p>
+          <div class="chips"><span class="chip">PTO</span></div>
+        </div>
+      </li>
+      <li>
+        <div class="when"><span class="dow">Sáb</span><span class="dnum">20</span></div>
+        <div>
+          <h3>Último día completo de playa</h3>
+          <p>Hay que acostarse temprano: el traslado al aeropuerto es de madrugada.</p>
+          <div class="chips"><span class="chip wknd">Fin de semana</span></div>
+        </div>
+      </li>
+      <li class="travel">
+        <div class="when"><span class="dow">Dom</span><span class="dnum">21</span></div>
+        <div>
+          <h3>Vuelta, sale Recife a las 04:15</h3>
+          <p>Check-out de madrugada y vuelo con escala en Galeão de 3 h 55. Llegan a Córdoba a las 14:35 y, con 1 h 30 a 2 h de manejo, están en Villa General Belgrano a la tarde.</p>
+          <div class="chips"><span class="chip wknd">Fin de semana</span><span class="chip">Viaje</span></div>
+        </div>
+      </li>
+      <li class="buffer">
+        <div class="when"><span class="dow">Lun</span><span class="dnum">22</span></div>
+        <div>
+          <h3>Día colchón en casa</h3>
+          <p>Día libre en Villa General Belgrano, antes de volver al trabajo. No está contado entre los 8 días de PTO del viaje; quedan 2 de reserva.</p>
+          <div class="chips"><span class="chip mute">En casa</span></div>
+        </div>
+      </li>
+      <li>
+        <div class="when"><span class="dow">Mar</span><span class="dnum">23</span></div>
+        <div>
+          <h3>Vuelta al trabajo</h3>
+          <p>Hay que estar de vuelta este día.</p>
+        </div>
+      </li>
+    </ol>
 
     <h2>Cómo se arma el total</h2>
     <p>El vuelo de Aerolíneas + GOL se cotizó el 30 de noviembre de 2026 a las 11:20, hora de Buenos Aires, y era válido hasta las 12:20. El hotel se cotizó el 30 de noviembre de 2026. Transfer y comida son estimaciones. No hay vuelo directo de Córdoba a Recife.</p>
@@ -520,6 +1001,24 @@
           <small>Google Maps</small>
         </a>
       </li>
+      <li>
+        <a href="https://www.google.com/maps/dir/Villa+General+Belgrano,+C%C3%B3rdoba,+Argentina/Aeropuerto+Internacional+Ingeniero+Ambrosio+Taravella,+C%C3%B3rdoba,+Argentina">
+          Villa General Belgrano — aeropuerto de Córdoba
+          <small>Google Maps</small>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.google.com/maps/dir/Flats+Angatu,+Porto+de+Galinhas,+Ipojuca/Aeroporto+Internacional+do+Recife,+Recife">
+          Flats Angatu — Recife aeropuerto
+          <small>Google Maps</small>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.google.com/maps/dir/Porto+de+Galinhas,+Ipojuca,+PE/Maragogi,+AL">
+          Porto de Galinhas — Maragogi
+          <small>Google Maps · excursión opcional</small>
+        </a>
+      </li>
     </ul>
 
     <footer>
@@ -528,6 +1027,7 @@
     </footer>
   </div>
   </div>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 (function () {
   var HASH = "a3cbc1845739360f9db3d729db5367e913bd92e0c760c5e011e131afb5b76770";
@@ -543,8 +1043,98 @@
   function unlock() {
     document.getElementById("gate").hidden = true;
     document.body.classList.remove("is-locked");
+    initMap();
   }
+
+  function gcLine(a, b, steps) {
+    function rad(d) { return d * Math.PI / 180; }
+    function deg(r) { return r * 180 / Math.PI; }
+    var lat1 = rad(a[0]), lon1 = rad(a[1]);
+    var lat2 = rad(b[0]), lon2 = rad(b[1]);
+    var d = 2 * Math.asin(Math.sqrt(Math.pow(Math.sin((lat1 - lat2) / 2), 2) + Math.cos(lat1) * Math.cos(lat2) * Math.pow(Math.sin((lon1 - lon2) / 2), 2)));
+    if (!d) return [a, b];
+    var pts = [];
+    for (var i = 0; i <= steps; i++) {
+      var f = i / steps;
+      var A = Math.sin((1 - f) * d) / Math.sin(d);
+      var B = Math.sin(f * d) / Math.sin(d);
+      var x = A * Math.cos(lat1) * Math.cos(lon1) + B * Math.cos(lat2) * Math.cos(lon2);
+      var y = A * Math.cos(lat1) * Math.sin(lon1) + B * Math.cos(lat2) * Math.sin(lon2);
+      var z = A * Math.sin(lat1) + B * Math.sin(lat2);
+      pts.push([deg(Math.atan2(z, Math.sqrt(x * x + y * y))), deg(Math.atan2(y, x))]);
+    }
+    return pts;
+  }
+
+  var mapReady = false;
+  function initMap() {
+    if (mapReady) {
+      if (window.__pgMap) window.__pgMap.invalidateSize();
+      return;
+    }
+    if (typeof L === "undefined") return;
+    if (document.body.classList.contains("is-locked")) return;
+    var el = document.getElementById("trayecto-mapa");
+    if (!el) return;
+    mapReady = true;
+
+    var VGB = [-31.9764, -64.5564];
+    var COR = [-31.3136, -64.2081];
+    var GIG = [-22.8089, -43.2506];
+    var REC = [-8.1267, -34.9239];
+    var ANG = [-8.5036, -35.0047];
+    var MAR = [-9.0119, -35.2228];
+
+    var map = L.map(el, { scrollWheelZoom: false, zoomControl: true });
+    window.__pgMap = map;
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+      attribution: "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> &copy; <a href=\"https://carto.com/attributions\">CARTO</a>",
+      subdomains: "abcd",
+      maxZoom: 18
+    }).addTo(map);
+
+    var teal = "#0f5c57";
+    var warn = "#8a4b12";
+    L.polyline([VGB, COR], { color: teal, weight: 4, opacity: 0.95 }).addTo(map);
+    L.polyline(gcLine(COR, GIG, 32), { color: teal, weight: 3, dashArray: "9, 8", opacity: 0.95 }).addTo(map);
+    L.polyline(gcLine(GIG, REC, 32), { color: teal, weight: 3, dashArray: "9, 8", opacity: 0.95 }).addTo(map);
+    L.polyline([REC, ANG], { color: teal, weight: 4, opacity: 0.95 }).addTo(map);
+    L.polyline([ANG, MAR], { color: warn, weight: 3, opacity: 0.95 }).addTo(map);
+
+    function pin(optional) {
+      return L.divIcon({
+        className: "pin-wrap",
+        html: '<div class="pin' + (optional ? " opt" : "") + '"></div>',
+        iconSize: [18, 18],
+        iconAnchor: [9, 18],
+        popupAnchor: [0, -16]
+      });
+    }
+    function mark(latlng, title, body, optional) {
+      var html = '<div class="map-popup"><h3>' + title + "</h3><p>" + body + "</p></div>";
+      return L.marker(latlng, { icon: pin(optional), title: title }).addTo(map).bindPopup(html, { maxWidth: 260 });
+    }
+
+    mark(VGB, "Villa General Belgrano", "Salida en auto hacia el aeropuerto de Córdoba el miércoles 10 (unas 1 h 30 a 2 h). Vuelta a la tarde del domingo 21.");
+    mark(COR, "Aeropuerto de Córdoba (COR)", "Ida: sale a las 15:25 del miércoles 10. Vuelta: llega a las 14:35 del domingo 21.");
+    mark(GIG, "Galeão, Río (GIG)", "Escala. A la ida, espera de 3 h 05 (noche del 10). A la vuelta, espera de 3 h 55 (domingo 21).");
+    mark(REC, "Aeropuerto de Recife (REC)", "Llegada a las 00:20 del jueves 11. La vuelta sale a las 04:15 del domingo 21.");
+    mark(ANG, "Porto de Galinhas · Flats Angatu", "Check-in después de medianoche del jueves 11. Check-out de madrugada el domingo 21, para el vuelo de las 04:15.");
+    mark(MAR, "Maragogi · Galés", "Excursión opcional de un día. Son 8 a 10 horas, ida y vuelta desde Porto, y sale según la marea.", true);
+
+    map.fitBounds([VGB, COR, GIG, REC, ANG, MAR], { padding: [28, 28], maxZoom: 6 });
+    setTimeout(function () { map.invalidateSize(); }, 80);
+    window.addEventListener("resize", function () { map.invalidateSize(); });
+  }
+
   if (sessionStorage.getItem(KEY) === HASH) unlock();
+  if (typeof L !== "undefined") {
+    /* Leaflet already parsed; init runs on unlock. */
+  } else {
+    document.querySelector("script[src*='leaflet']").addEventListener("load", function () {
+      if (!document.body.classList.contains("is-locked")) initMap();
+    });
+  }
   async function tryUnlock() {
     var err = document.getElementById("gate-err");
     var value = document.getElementById("clave").value;
