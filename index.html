@@ -209,6 +209,62 @@
       font-size: 0.86rem;
     }
     footer p { margin: 0 0 0.5rem; }
+
+    #gate {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: var(--bg);
+    }
+    #gate[hidden] { display: none; }
+    body.is-locked #app { display: none; }
+    .gate-card {
+      width: min(24rem, 100%);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.2rem 1.15rem 1.3rem;
+    }
+    .gate-card h1 {
+      font-size: 1.45rem;
+      margin: 0 0 0.45rem;
+    }
+    .gate-card label {
+      display: block;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 0.85rem 0 0.3rem;
+    }
+    .gate-card input {
+      width: 100%;
+      font: inherit;
+      font-size: 1rem;
+      padding: 0.65rem 0.7rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .gate-card button {
+      margin-top: 0.85rem;
+      width: 100%;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 1rem;
+      font-weight: 650;
+      padding: 0.7rem 0.9rem;
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+    }
+    #gate-err { color: #8a2b2b; margin: 0.7rem 0 0; font-size: 0.92rem; }
+    #gate-err[hidden] { display: none; }
     @media (max-width: 520px) {
       dl { grid-template-columns: 1fr; gap: 0.15rem; }
       dt { padding-top: 0.55rem; }
@@ -216,7 +272,19 @@
     }
   </style>
 </head>
-<body>
+<body class="is-locked">
+  <div id="gate">
+    <div class="gate-card">
+      <p class="eyebrow">Brasil 2027</p>
+      <h1>Para ver la página, escribí la clave</h1>
+      <p>Es una clave simple, para compartir el link con más tranquilidad.</p>
+      <label for="clave">Clave</label>
+      <input id="clave" type="password" autocomplete="off" enterkeyhint="go">
+      <button type="button" id="entrar">Entrar</button>
+      <p id="gate-err" hidden>La clave no coincide. Probá de nuevo.</p>
+    </div>
+  </div>
+  <div id="app">
   <div class="hero">
     <img src="https://upload.wikimedia.org/wikipedia/commons/1/14/Praia_de_Muro_Alto_-_panoramio_%281%29.jpg" alt="Praia de Muro Alto, con agua clara y arrecife al fondo" width="1920" height="870">
   </div>
@@ -348,6 +416,35 @@
     <h2>Un día en Maragogi</h2>
     <p>Si quieren ver las Galés sin mudarse de Porto, hay excursiones de un día. El catamarán con traslado sale R$ 160–200 por adulto y la lancha, R$ 220–240. Para los tres serían unos R$ 340–520 (USD 66–101) si la nena va en brazos y no paga, algo que hay que confirmar con quien organice el paseo. Es un día largo, de 8 a 10 horas, y la salida depende de la marea. Ese monto no está sumado al total de arriba. El combo de dormir en Porto y en Maragogi se descartó por lo que suma de viaje.</p>
 
+
+    <h2>All inclusive, 10 al 21 de febrero</h2>
+    <p>Cotizamos en Booking.com, el 30 de noviembre de 2026, para 2 adultos y 1 niño de 2 años. La comparación es contra el Angatu más la comida estimada (USD 1.104–1.681), no contra el total del viaje. Nada está comprado.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Resort</th>
+          <th class="num">Total 11 noches</th>
+          <th class="num">Extra vs Angatu + comida</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Ocaporã, Pontal do Cupe</td>
+          <td class="num">USD 7.739, con IVA</td>
+          <td class="num">USD 6.058–6.635</td>
+        </tr>
+        <tr>
+          <td>Enotel, Praia do Cupe</td>
+          <td class="num">USD 8.362</td>
+          <td class="num">USD 6.681–7.258</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>El Ocaporã muestra USD 7.370 en Booking, más 5% de IVA: USD 7.739. Es todo incluido, chalet con vista al jardín, cuna gratis a pedido, la nena no paga, cancelación gratis hasta el 3 de febrero de 2027 y se paga en el hotel antes de llegar. Tiene pileta, playa y zona de juegos; en las reseñas mencionan recreación para chicos. En pesos, el extra es ARS 9,8–10,8 millones.</p>
+    <p>El Enotel es all inclusive las 24 horas, habitación Luxo, cuna gratis a pedido y la nena no paga. En Booking aparece flexibilidad para cambiar las fechas, pero cancelar cuesta el 100%. Tiene parque acuático, actividades para chicos y bebidas ilimitadas en bares y restaurantes. En esa tarifa no vi una línea de impuestos extra, a diferencia del Ocaporã. El extra es ARS 10,9–11,8 millones.</p>
+    <p>El Summerville, en Muro Alto, también es all inclusive y tiene recreación infantil, pero Booking no devolvió un precio en vivo para estas fechas. Vila Galé Cabo, en Cabo de Santo Agostinho, es all inclusive, con club de chicos y cuna gratis, pero no apareció una tarifa con precio. El Nannai de Muro Alto no es all inclusive: trabaja con pensión completa.</p>
+    <p>Los vuelos, el transfer y las valijas se pagarían igual. Los precios pueden cambiar.</p>
+
     <h2>Otras fechas y hoteles</h2>
     <p>Si más adelante quieren cambiar el plan, estas opciones siguen cotizadas. No están elegidas.</p>
     <table>
@@ -388,6 +485,19 @@
           <small>Booking.com</small>
         </a>
       </li>
+
+      <li>
+        <a href="https://www.booking.com/hotel/br/pontal-de-ocapora.html?checkin=2027-02-10&amp;checkout=2027-02-21&amp;group_adults=2&amp;group_children=1&amp;age=2&amp;no_rooms=1&amp;lang=es&amp;selected_currency=USD">
+          Ocaporã all inclusive, 10 al 21 de febrero
+          <small>Booking.com</small>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.booking.com/hotel/br/enotel-resort-spa-porto-de-galinhas.html?checkin=2027-02-10&amp;checkout=2027-02-21&amp;group_adults=2&amp;group_children=1&amp;age=2&amp;no_rooms=1&amp;lang=es&amp;selected_currency=USD">
+          Enotel all inclusive, 10 al 21 de febrero
+          <small>Booking.com</small>
+        </a>
+      </li>
       <li>
         <a href="https://www.kayak.com/flights/COR-REC/2027-02-10/2027-02-21/3adults?sort=price_a">
           Vuelos Córdoba–Recife, 10 al 21 de febrero
@@ -419,5 +529,41 @@
       <p>Esta página es una versión pública para compartir. No incluye teléfonos, chats ni datos de pago.</p>
     </footer>
   </div>
+  </div>
+<script>
+(function () {
+  var HASH = "a3cbc1845739360f9db3d729db5367e913bd92e0c760c5e011e131afb5b76770";
+  var KEY = "pg2027";
+  function hex(buf) {
+    return Array.from(new Uint8Array(buf)).map(function (b) {
+      return b.toString(16).padStart(2, "0");
+    }).join("");
+  }
+  function hash(text) {
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(hex);
+  }
+  function unlock() {
+    document.getElementById("gate").hidden = true;
+    document.body.classList.remove("is-locked");
+  }
+  if (sessionStorage.getItem(KEY) === HASH) unlock();
+  async function tryUnlock() {
+    var err = document.getElementById("gate-err");
+    var value = document.getElementById("clave").value;
+    var digest = await hash(value);
+    if (digest === HASH) {
+      sessionStorage.setItem(KEY, HASH);
+      err.hidden = true;
+      unlock();
+    } else {
+      err.hidden = false;
+    }
+  }
+  document.getElementById("entrar").addEventListener("click", tryUnlock);
+  document.getElementById("clave").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") tryUnlock();
+  });
+})();
+</script>
 </body>
 </html>
