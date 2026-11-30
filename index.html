@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brasil 2027 — Porto de Galinhas</title>
+  <meta name="description" content="Plan de viaje familiar a Porto de Galinhas, del 10 al 21 de febrero de 2027.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0f5c57">
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --paper: #fffcf7;
+      --ink: #1c1916;
+      --muted: #5c564d;
+      --line: #e4dbcd;
+      --accent: #0f5c57;
+      --accent-soft: #e6f2f0;
+      --warn: #8a4b12;
+      --warn-bg: #f8efe4;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Source Serif 4", Georgia, serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--accent); }
+    a:hover { text-decoration-thickness: 2px; }
+    .hero {
+      position: relative;
+      min-height: 210px;
+      max-height: 260px;
+      overflow: hidden;
+      background: #0f5c57;
+    }
+    .hero img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      object-position: center 60%;
+    }
+    .wrap {
+      width: min(40rem, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 0 0 3.5rem;
+    }
+    header.intro { padding: 1.4rem 0 0.4rem; }
+    .eyebrow {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 650;
+      margin: 0 0 0.4rem;
+    }
+    h1 {
+      font-size: clamp(1.7rem, 6vw, 2.25rem);
+      line-height: 1.15;
+      font-weight: 650;
+      margin: 0 0 0.55rem;
+      letter-spacing: -0.02em;
+    }
+    .meta {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 0 0 1rem;
+    }
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 0.9rem 1rem;
+      margin: 1.1rem 0 1.6rem;
+    }
+    .callout strong {
+      display: block;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+    .callout p { margin: 0; }
+    .note {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn);
+      padding: 0.9rem 1rem;
+      margin: 1rem 0 1.6rem;
+    }
+    .note p { margin: 0; }
+    h2 {
+      font-size: 1.25rem;
+      margin: 2rem 0 0.7rem;
+      letter-spacing: -0.015em;
+    }
+    p { margin: 0 0 0.85rem; }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      margin: 0 0 1rem;
+    }
+    dl {
+      margin: 0;
+      display: grid;
+      grid-template-columns: 7.2rem 1fr;
+      gap: 0.45rem 0.9rem;
+      font-size: 0.98rem;
+    }
+    dt {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding-top: 0.12rem;
+    }
+    dd { margin: 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.95rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.7rem 0.85rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 650;
+      background: #faf7f1;
+    }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr:last-child td { border-bottom: 0; }
+    tr.total td { font-weight: 650; background: var(--accent-soft); }
+    .score {
+      display: grid;
+      gap: 0.65rem;
+      margin: 0 0 1rem;
+    }
+    .score article {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.8rem 0.9rem;
+    }
+    .score header {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      align-items: baseline;
+    }
+    .score h3 { margin: 0; font-size: 1.02rem; }
+    .score .n {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .bar {
+      margin-top: 0.45rem;
+      height: 6px;
+      background: var(--line);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .bar > span { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+    .score p { margin: 0.4rem 0 0; color: var(--muted); font-size: 0.92rem; }
+    ul { margin: 0 0 1rem; padding-left: 1.15rem; }
+    li { margin: 0 0 0.4rem; }
+    .links { list-style: none; padding: 0; margin: 0 0 1rem; }
+    .links li { margin: 0 0 0.5rem; }
+    .links a {
+      display: block;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.8rem 1rem;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .links a:hover { border-color: var(--accent); }
+    .links small {
+      display: block;
+      color: var(--muted);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.75rem;
+      margin-top: 0.15rem;
+    }
+    footer {
+      margin-top: 2.4rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    footer p { margin: 0 0 0.5rem; }
+    @media (max-width: 520px) {
+      dl { grid-template-columns: 1fr; gap: 0.15rem; }
+      dt { padding-top: 0.55rem; }
+      dd + dt { border-top: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/14/Praia_de_Muro_Alto_-_panoramio_%281%29.jpg" alt="Praia de Muro Alto, con agua clara y arrecife al fondo" width="1920" height="870">
+  </div>
+
+  <div class="wrap">
+    <header class="intro">
+      <p class="eyebrow">Porto de Galinhas</p>
+      <h1>Brasil 2027</h1>
+      <p class="meta">11 noches · Mié 10–dom 21 de febrero de 2027 · Flats Angatu · Familia de 3, nena de 2 años y medio · 8 días de PTO</p>
+    </header>
+
+    <div class="callout">
+      <strong>Plan elegido</strong>
+      <p>Quedaron estas fechas en Porto de Galinhas, en Flats Angatu, sin cuna. El total estimado para los tres es USD 4.269–4.992 (ARS 6,9–8,1 millones, al tipo oficial de 1.625). Nada está comprado, al 30 de noviembre de 2026. Las fechas del 24 de febrero al 3 de marzo quedaron reemplazadas, porque hay que estar de vuelta el 23 de febrero.</p>
+    </div>
+
+    <h2>El plan</h2>
+    <div class="card">
+      <dl>
+        <dt>Fechas</dt>
+        <dd>Miércoles 10 al domingo 21 de febrero de 2027</dd>
+        <dt>Noches</dt>
+        <dd>11, check-in el 10 y check-out el 21</dd>
+        <dt>Quiénes</dt>
+        <dd>Familia de 3: 2 adultos y una nena de 2 años y medio, con asiento propio</dd>
+        <dt>Salida</dt>
+        <dd>Córdoba (aeropuerto COR)</dd>
+        <dt>PTO</dt>
+        <dd>8 días hábiles: el 10, 11, 12, 15, 16, 17, 18 y 19. Quedan 2 de reserva. El Carnaval argentino del 8 y 9 de febrero es feriado y no consume PTO</dd>
+        <dt>Hotel</dt>
+        <dd>Flats Angatu, en el centro, a 5 minutos de la playa del pueblo</dd>
+        <dt>Habitación</dt>
+        <dd>2 camas simples y 1 queen. La nena no paga. No hay cuna ni desayuno</dd>
+        <dt>Cancelación</dt>
+        <dd>Gratis hasta el 5 de febrero de 2027</dd>
+        <dt>Vuelo</dt>
+        <dd>LATAM Basic, USD 2.935 los tres</dd>
+        <dt>Ida</dt>
+        <dd>Córdoba 06:30–Recife 18:45 el 10, 2 escalas en Aeroparque y Guarulhos, 12 h 15</dd>
+        <dt>Vuelta</dt>
+        <dd>Recife 04:00–Córdoba 19:10 el 21, 2 escalas en Guarulhos y Aeroparque, 15 h 10</dd>
+      </dl>
+    </div>
+    <p>Con esa llegada a Córdoba, y 1 hora y media o 2 de manejo, se puede estar en casa la noche del domingo 21. El lunes 22 queda como día colchón antes del 23. La salida de Recife es a las 04:00, así que hay que dejar el hotel de madrugada.</p>
+    <p><a href="https://www.booking.com/hotel/br/flats-angatu.html?checkin=2027-02-10&amp;checkout=2027-02-21&amp;group_adults=2&amp;group_children=1&amp;age=2&amp;no_rooms=1&amp;lang=es&amp;selected_currency=USD">Ver Flats Angatu en Booking, del 10 al 21 de febrero</a></p>
+
+    <h2>Cómo se arma el total</h2>
+    <p>El vuelo y el hotel se cotizaron el 30 de noviembre de 2026. Transfer, comida y valijas son estimaciones. Los vuelos en Kayak se cotizaron para 3 viajeros como 3 adultos; la nena va en asiento propio y la tarifa de niño suele ser parecida.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Ítem</th>
+          <th class="num">Monto</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Vuelo LATAM Basic, los tres</td>
+          <td class="num">USD 2.935</td>
+        </tr>
+        <tr>
+          <td>Flats Angatu, 11 noches</td>
+          <td class="num">USD 719</td>
+        </tr>
+        <tr>
+          <td>Subtotal cotizado</td>
+          <td class="num">USD 3.654</td>
+        </tr>
+        <tr>
+          <td>Transfer Recife–Porto, ida y vuelta, est.</td>
+          <td class="num">USD 70–136</td>
+        </tr>
+        <tr>
+          <td>Comida de 11 días, est.</td>
+          <td class="num">USD 385–962</td>
+        </tr>
+        <tr>
+          <td>Valijas en tarifa Basic, est.</td>
+          <td class="num">USD 160–240</td>
+        </tr>
+        <tr class="total">
+          <td>Total estimado</td>
+          <td class="num">USD 4.269–4.992</td>
+        </tr>
+        <tr class="total">
+          <td>En pesos, tipo 1.625</td>
+          <td class="num">ARS 6,9–8,1 millones</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>El transfer se estima en R$ 360–700. La comida, en R$ 180–450 por día para los tres, porque el Angatu no incluye desayuno. El colchón de valijas no es un precio cotizado: la tarifa Basic de LATAM suele no incluirlas.</p>
+
+    <h2>Las playas</h2>
+    <p>El puntaje es sobre 10 y pesa 40% la temperatura del agua, 40% qué tan cristalina es y 20% qué tan cómoda es para una nena chica. La cristalinidad y la comodidad salen de descripciones oficiales y de sitios de buceo, no de una medición.</p>
+    <div class="score">
+      <article>
+        <header><h3>Porto de Galinhas</h3><span class="n">8,3</span></header>
+        <div class="bar"><span style="width:83%"></span></div>
+        <p>La mejor playa es Muro Alto: agua cálida, clara y tranquila. Es el destino elegido.</p>
+      </article>
+      <article>
+        <header><h3>Maragogi</h3><span class="n">8,2</span></header>
+        <div class="bar"><span style="width:82%"></span></div>
+        <p>Las Galés son las más cristalinas y Barra Grande es cómoda con una nena chica. Quedarse allá toda la estadía se descartó por el traslado, pero se puede ir en el día.</p>
+      </article>
+      <article>
+        <header><h3>Maceió</h3><span class="n">7,6</span></header>
+        <div class="bar"><span style="width:76%"></span></div>
+        <p>Descartado por lo que sale el vuelo.</p>
+      </article>
+      <article>
+        <header><h3>Búzios</h3><span class="n">6,9</span></header>
+        <div class="bar"><span style="width:69%"></span></div>
+        <p>Azeda es la más linda y Ferradura, la más cómoda. Es más barato, alrededor de USD 2.700–3.300, pero el agua está unos 4 °C más fría.</p>
+      </article>
+      <article>
+        <header><h3>Arraial do Cabo</h3><span class="n">6,7</span></header>
+        <div class="bar"><span style="width:67%"></span></div>
+        <p>Tiene agua muy clara, pero puede bajar a 18 °C por las corrientes frías.</p>
+      </article>
+    </div>
+    <div class="note">
+      <p>En Boa Viagem, frente a Recife, no hay que meterse al mar: es zona de tiburones. Conviene bañarse en Porto, sobre todo en Muro Alto.</p>
+    </div>
+
+    <h2>El Niño</h2>
+    <p>La NOAA, la agencia de clima de Estados Unidos, prevé un El Niño fuerte o muy fuerte hasta marzo de 2027. En el Nordeste brasileño (Porto, Maragogi, Maceió) ese fenómeno suele dejar el clima más seco que lo normal, así que el riesgo de temporales es menor. Florianópolis y todo Santa Catarina se sacaron de la comparación porque en el sur El Niño suele traer lluvias fuertes e inundaciones. Búzios y Arraial quedan en un punto intermedio. Igual conviene revisar el pronóstico más cerca de la fecha; el Angatu se puede cancelar gratis hasta el 5 de febrero.</p>
+
+    <h2>Un día en Maragogi</h2>
+    <p>Si quieren ver las Galés sin mudarse de Porto, hay excursiones de un día. El catamarán con traslado sale R$ 160–200 por adulto y la lancha, R$ 220–240. Para los tres serían unos R$ 340–520 (USD 66–101) si la nena va en brazos y no paga, algo que hay que confirmar con quien organice el paseo. Es un día largo, de 8 a 10 horas, y la salida depende de la marea. Ese monto no está sumado al total de arriba. El combo de dormir en Porto y en Maragogi se descartó por lo que suma de viaje.</p>
+
+    <h2>Otras fechas y hoteles</h2>
+    <p>Si más adelante quieren cambiar el plan, estas opciones siguen cotizadas. No están elegidas.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Alternativa</th>
+          <th>Fechas</th>
+          <th class="num">Noches</th>
+          <th class="num">PTO</th>
+          <th class="num">Total est.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>C, más corta, con ida más directa</td>
+          <td>Jue 11–dom 21 feb</td>
+          <td class="num">10</td>
+          <td class="num">7</td>
+          <td class="num">USD 3.900–6.000</td>
+        </tr>
+        <tr>
+          <td>A, máximos días, en Carnaval de Recife</td>
+          <td>Jue 4–dom 21 feb</td>
+          <td class="num">16</td>
+          <td class="num">10</td>
+          <td class="num">USD 5.000–7.900</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>En las mismas fechas del 10 al 21, Beach Class Summer en Cupe sale USD 767, con cocina y pileta, pero sin reembolso y sin cuna. Beira Mar, frente al mar, tiene cuna y desayuno: USD 1.644 o USD 1.914 con IVA, según se cancele o no. Beach Class Solares Muro Alto y Refúgio na Praça 19 no tenían disponibilidad.</p>
+    <p>Cómo pagar: en muchos lugares se puede usar Pix con Mercado Pago. El tipo oficial usado acá es ARS 1.625 por dólar. El tipo Pix hay que confirmarlo el día del pago.</p>
+
+    <h2>Enlaces</h2>
+    <ul class="links">
+      <li>
+        <a href="https://www.booking.com/hotel/br/flats-angatu.html?checkin=2027-02-10&amp;checkout=2027-02-21&amp;group_adults=2&amp;group_children=1&amp;age=2&amp;no_rooms=1&amp;lang=es&amp;selected_currency=USD">
+          Flats Angatu, 10 al 21 de febrero
+          <small>Booking.com</small>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.kayak.com/flights/COR-REC/2027-02-10/2027-02-21/3adults?sort=price_a">
+          Vuelos Córdoba–Recife, 10 al 21 de febrero
+          <small>Kayak</small>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.booking.com/hotel/br/beach-class-summer-residence-ipojuca.html?checkin=2027-02-10&amp;checkout=2027-02-21&amp;group_adults=2&amp;group_children=1&amp;age=2&amp;no_rooms=1&amp;lang=es&amp;selected_currency=USD">
+          Beach Class Summer, 10 al 21 de febrero
+          <small>Booking.com</small>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.booking.com/hotel/br/beira-mar-porto-de-galinhas.html?checkin=2027-02-10&amp;checkout=2027-02-21&amp;group_adults=2&amp;group_children=1&amp;age=2&amp;no_rooms=1&amp;lang=es&amp;selected_currency=USD">
+          Beira Mar, 10 al 21 de febrero
+          <small>Booking.com</small>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.google.com/maps/dir/Aeroporto+Internacional+do+Recife,+Recife/Porto+de+Galinhas,+Ipojuca,+PE">
+          Recife aeropuerto — Porto de Galinhas
+          <small>Google Maps</small>
+        </a>
+      </li>
+    </ul>
+
+    <footer>
+      <p>Precios de Kayak y Booking del 30 de noviembre de 2026. La foto de Praia de Muro Alto es de Felipe Marques, CC BY-SA 3.0, vía Wikimedia Commons. Los horarios y los precios pueden cambiar.</p>
+      <p>Esta página es una versión pública para compartir. No incluye teléfonos, chats ni datos de pago.</p>
+    </footer>
+  </div>
+</body>
+</html>
